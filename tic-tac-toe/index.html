@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="utf-8">
+    <title>Tic-Tac-Toe</title>
+    <link rel="stylesheet" href="styles/normalize.css">
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/gameboard.css">
+    <script src="scripts/create-gameboard.js"></script>
+  </head>
+  <body>
+    <header>
+      <h1 class="centered">Let's Play Tic-Tac-Toe</h1>
+    </header>
+
+    <aside>
+      <form id="gameplay_type_form">
+        <label>Select Gameplay Type:</label>
+        <br>
+        <input type="radio" name="gameplay_style" id="pvp">Player v Player
+        <br>
+        <input type="radio" name="gameplay_style" id="pvc">Player v Computer
+        <br>
+        <button type="button" id="start_game">Start/Reset</button>
+        <button type="button" id="play_again">Play Again?</button>
+      </form>
+    </aside>
+    <main>
+      <table id="game_board"></table>
+      <h2 id="player_turn" class="centered"></h2>
+      <h2 id="player_win" class="centered"></h2>
+    </main>
+
+  </body>
+</html>

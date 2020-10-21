@@ -1,0 +1,39 @@
+* {
+  font-family: "Comic Sans MS", cursive, sans-serif;
+}
+
+.centered {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+header h1 {
+  width:555px;
+  white-space: nowrap;
+  font-size: 3em;
+}
+
+aside {
+  float: left;
+  margin-left: 35px;
+  margin-bottom:35px;
+}
+
+main {
+  width:50%;
+  float: right;
+  margin-right: 25%;
+}
+
+#gameplay_type_form {
+  width: 77%;
+  border: 1px solid black;
+  padding: 10px;
+}
+
+form input {
+  margin-top:10px;
+}
+form label {
+  font-weight: bold;
+}

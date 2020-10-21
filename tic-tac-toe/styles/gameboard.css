@@ -1,0 +1,45 @@
+table {
+  width: 100%;
+  border: solid black;
+  box-shadow: 0px  5px 10px 5px black;
+  margin-bottom: 35px;
+  visibility: hidden;
+}
+
+tr, td {
+  border: 3px solid black;
+}
+
+td {
+  height: 150px;
+  width: 33%;
+  font-size: 3em;
+  text-align: center;
+}
+
+#player_turn {
+  float: none;
+  width:25%;
+  white-space: nowrap;
+  visibility: hidden;
+}
+#player_win {
+  float: none;
+  width:25%;
+  white-space: nowrap;
+  visibility: hidden;
+}
+
+#start_game {
+  margin-top:10px;
+  width: 75%;
+  margin-left: 20px;
+}
+
+#play_again {
+  visibility: hidden;
+  width: 75%;
+  margin-top: -25px;
+  display: block;
+  margin-left: 20px;
+}
