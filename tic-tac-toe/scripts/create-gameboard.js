@@ -2,6 +2,12 @@ const X = "X";
 const O = "O";
 let turn;
 let gameMatrix;
+let timer;
+let timeInSeconds = 0;
+
+function getTimer() {
+  return document.getElementById('timer');
+}
 
 function getGameboard() {
   return document.getElementById('game_board');
@@ -9,6 +15,33 @@ function getGameboard() {
 
 function getPlayerTurnLabel() {
   return document.getElementById('player_turn');
+}
+
+function resetTimer() {
+  clearInterval(timer);
+  timeInSeconds = 0;
+  getTimer().textContent =  'Time: 00:00';
+}
+
+function padTimer(value){
+  let val = value + '';
+  if (2 > val.length) {
+    return '0' + val;
+  }
+  return val;
+}
+
+function incrementTimer(){
+  ++timeInSeconds;
+  let min = parseInt(timeInSeconds/60);
+  let sec = parseInt(timeInSeconds%60);
+  getTimer().textContent =  'Time: ' + padTimer(min) + ':' +padTimer(sec);
+}
+
+function startTimer() {
+  let timerElement = getTimer();
+  timerElement.textContent =  'Time: 00:00';
+  timer = setInterval(incrementTimer , 1000);
 }
 
 function createRowAndGiveId(table, i) {
@@ -44,7 +77,7 @@ function toggleTurn() {
   updatePlayerTurnLabel();
 }
 
-function checkForWin(val1, val2, val3){
+function checkForWin(val1, val2, val3) {
   if((val1 != null && val2 != null && val3 != null) &&
     (val1 === val2 && val2 === val3 && val3 === turn)){
       return true;
@@ -77,7 +110,7 @@ function didPlayerWin(row, col) {
   return false;
 }
 
-function disablePiecePlacement(){
+function disablePiecePlacement() {
   let table = getGameboard();
    for(let i = 0; i < 3; i++) {
      for(let j = 0; j < 3; j++) {
@@ -86,7 +119,8 @@ function disablePiecePlacement(){
    }
 }
 
-function handleGameWon(){
+function handleGameWon() {
+  clearInterval(timer);
   disablePiecePlacement();
   disablePlayerTurnLabel();
   var startButton = document.getElementById('start_game');
@@ -95,6 +129,7 @@ function handleGameWon(){
   playAgainButton.style.visibility = 'visible';
 
   playAgainButton.onclick = function() {
+    resetTimer();
     playAgainButton.style.visibility = 'hidden';
     startButton.style.visibility = 'visible';
     getGameboard().deleteRow(0);
@@ -111,14 +146,14 @@ function placePiece(col) {
   let y = col.id.substring(8,9);
   gameMatrix[x][y] = turn;
 
-  if(didPlayerWin(x, y) === false){
+  if(didPlayerWin(x, y) === false) {
     toggleTurn();
   } else {
     handleGameWon();
   }
 }
 
-function spaceIsUnoccupied(col){
+function spaceIsUnoccupied(col) {
   return col.textContent === '';
 }
 
@@ -147,16 +182,7 @@ function clearGameboard() {
   }
 }
 
-
-function createOrResetGameboard(){
-  if(getGameboard().rows.length === 0){
-    createGameboard();
-  } else{
-    clearGameboard();
-  }
-}
-
-function getRandomStartingTurn(){
+function getRandomStartingTurn() {
   let random = Math.floor(Math.random() * 2);
   if(random < 1){
     return O;
@@ -164,7 +190,25 @@ function getRandomStartingTurn(){
   return X;
 }
 
-function initTurn(){
+function initGameMatrix() {
+  gameMatrix = new Array(3);
+  for (let i = 0; i < gameMatrix.length; i++) {
+    gameMatrix[i] = new Array(3);
+  }
+}
+
+function createOrResetGameboard() {
+  if(getGameboard().rows.length === 0){
+    startTimer();
+    createGameboard();
+  } else{
+    resetTimer();
+    startTimer();
+    clearGameboard();
+  }
+}
+
+function initTurn() {
   turn = getRandomStartingTurn();
   updatePlayerTurnLabel();
 }
@@ -182,14 +226,7 @@ function playGame() {
   }
 }
 
-function initGameMatrix(){
-  gameMatrix = new Array(3);
-  for (let i = 0; i < gameMatrix.length; i++) {
-    gameMatrix[i] = new Array(3);
-  }
-}
-
-function startGame(){
+function startGame() {
   initGameMatrix();
   createOrResetGameboard();
   initTurn();

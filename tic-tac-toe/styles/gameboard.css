@@ -31,7 +31,7 @@ td {
 }
 
 #start_game {
-  margin-top:10px;
+  margin-top:15px;
   width: 75%;
   margin-left: 20px;
 }
@@ -39,7 +39,12 @@ td {
 #play_again {
   visibility: hidden;
   width: 75%;
-  margin-top: -25px;
+  margin-top: -20px;
   display: block;
   margin-left: 20px;
+}
+
+#timer {
+  width: 72%;
+  padding-left: 32px;
 }
