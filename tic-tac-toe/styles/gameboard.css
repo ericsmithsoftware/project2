@@ -4,6 +4,8 @@ table {
   box-shadow: 0px  5px 10px 5px black;
   margin-bottom: 35px;
   visibility: hidden;
+  background-color: #b7dfb8;
+  border-collapse: collapse;
 }
 
 tr, td {
