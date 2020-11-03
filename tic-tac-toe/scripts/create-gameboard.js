@@ -192,8 +192,8 @@ function getRandomCpuSpace() {
     col = getGameboard().rows[row].cells[cell];
   } while(spaceIsUnoccupied(col) === false);
 
-    return col;
-    /*placePiece(col)
+    placePiece(col)
+
   if(didPlayerWin(row, cell) === true) {
     gameWon = true;
     updatePlayerClicks('auto');
@@ -205,14 +205,14 @@ function getRandomCpuSpace() {
     } else {
       updatePlayerTurnLabel();
     }
-  }*/
+  }
 }
 
 async function performCpuTurn() {
   updatePlayerClicks('none');
   updatePlayerTurnLabel();
   await sleep();
-  return getRandomCpuSpace();
+  getRandomCpuSpace();
 }
 
 function createGameboard() {
@@ -225,8 +225,7 @@ function createGameboard() {
         if((spaceIsUnoccupied(col))) {
           placePiece(col);
           if(playerVsCpu === true && gameWon === false) {
-            let col = performCpuTurn();
-            placePiece(col);
+            performCpuTurn();
           }
         }
       }
@@ -311,8 +310,7 @@ function playGame() {
       initTurn(X); //player always X when player vs cpu
     } else {
       initTurn(O);
-      let col = performCpuTurn();
-      placePiece(col);
+      performCpuTurn();
     }
   }
 }

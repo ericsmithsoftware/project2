@@ -30,11 +30,6 @@ td {
   margin-top: -10px;
 }
 
-button {
-  background-color: #4CAF50;
-  color: white;
-}
-
 #start_game {
   margin-top:15px;
   width: 75%;
@@ -44,7 +39,7 @@ button {
 #play_again {
   visibility: hidden;
   width: 75%;
-  margin-top: -25px;
+  margin-top: -20px;
   display: block;
   margin-left: 20px;
 }
